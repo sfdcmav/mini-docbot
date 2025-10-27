@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utility Knowledge Copilot (Minimal)</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;margin:0;padding:24px;background:#0b1320;color:#e8eefc}
+    input{width:80%;max-width:700px;padding:12px;border-radius:8px;border:1px solid #1e2a4a;background:#0d1730;color:#e8eefc}
+    button{padding:12px 16px;border:none;border-radius:8px;background:#2c69ff;color:white;font-weight:600;cursor:pointer;margin-left:8px}
+    #out{margin-top:20px;white-space:pre-wrap;border:1px solid #1e2a4a;border-radius:10px;padding:12px;background:#0d1730}
+  </style>
+</head>
+<body>
+  <h2>Utility Copilot — Your Helpdesk Agent</h2>
+  <div>
+    <input id="q" type="text" placeholder="Ask a question… e.g., What are our TOU peak hours?" />
+    <button onclick="doAsk()">Ask</button>
+  </div>
+  <div id="out"></div>
+
+  <div id="presets" style="margin:12px 0;"></div>
+<script>
+  const P = [
+    "What are our TOU peak hours?",
+    "What does ETR mean and how is it calculated?",
+    "How do I start service at a new address?",
+    "How do I reset my portal password?"
+  ];
+  const presets = document.getElementById('presets');
+  P.forEach(p=>{
+    const b=document.createElement('button'); b.textContent=p; b.style.marginRight='8px';
+    b.onclick=()=>{ document.getElementById('q').value=p; doAsk(); };
+    presets.appendChild(b);
+  });
+</script>
+
+
+  <script>
+  async function doAsk(){
+    const q = document.getElementById('q');
+    const out = document.getElementById('out');
+    const text = (q.value || '').trim();
+    if(!text){ out.textContent = 'Please type a question.'; return; }
+
+    out.textContent = 'Sending...';
+    try{
+      const res = await fetch('/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query: text})});
+      const data = await res.json();
+      let msg = (data.answer || '[No answer]');
+      if (data.helpdesk && data.helpdesk.length){
+        data.helpdesk.forEach(h=>{
+          msg += `\n\nSteps for ${h.name.replaceAll('_',' ')}:\n - ` + h.steps.join('\n - ');
+        });
+      }
+      if (data.citations && data.citations.length){
+        msg += `\n\nSources: ` + data.citations.map(c=>`${c.file}#${c.chunk_id} (${c.score})`).join(' • ');
+      }
+     // out.textContent = msg;
+      // 1) Put the answer text into the output area
+      out.textContent = msg;
+// 2) If we detected a helpdesk intent, append a button
+if (data.helpdesk && data.helpdesk.length){
+  const btn = document.createElement('button');
+  btn.textContent = 'Create Helpdesk Ticket';
+  btn.style.marginTop = '10px';
+  btn.onclick = async ()=>{
+    btn.disabled = true; btn.textContent = 'Creating…';
+    const res = await fetch('/mock/create_ticket', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ intent: data.helpdesk[0].name })
+    });
+    const t = await res.json();
+    btn.textContent = `Ticket ${t.ticket_id} created`;
+  };
+  out.appendChild(document.createElement('br'));
+  out.appendChild(btn);
+}
+
+    }catch(e){
+      out.textContent = 'Error: ' + e;
+    }
+  }
+</script>
+</body>
+</html>

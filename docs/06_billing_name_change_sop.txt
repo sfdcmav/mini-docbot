@@ -1,0 +1,8 @@
+# Billing Name Change – SOP
+- Required: Legal name proof (e.g., government ID, marriage certificate per checklist).
+- Systems to update: CRM account, SAP contract account.
+- SLA: 2 business days; change reflected on the next bill.
+
+**FAQ**
+Q: How do I change the billing name?
+A: Provide approved documentation; we’ll update CRM + SAP within 2 business days; next bill will show the new name.

@@ -1,0 +1,20 @@
+# SOP – Move-In / Move-Out (Customer Care)
+
+## Move-In (Start Service)
+1. Confirm service address + **start date**.
+2. Identity verification (DL/SSN last 4 or KBA per policy).
+3. Deposit policy check; waive if credit criteria met.
+4. Choose rate plan (default E-1; TOU optional).
+5. If meter access required, schedule field visit.
+6. Send **Welcome email/SMS** with portal setup instructions.
+
+## Move-Out (Stop Service)
+1. Confirm **stop date** + forwarding address.
+2. Issue **final read** (remote or field order).
+3. Explain proration and final bill delivery timeline.
+4. Offer payment plan if balance due.
+5. Send **Closure confirmation** notice.
+
+**FAQ**
+Q: How do I start service at a new address?
+A: Provide address + start date, verify identity, select rate, schedule reads if needed; you’ll receive a welcome message with portal setup.

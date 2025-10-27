@@ -1,0 +1,13 @@
+# Tariff & Rates (Time-of-Use)
+- Peak (On-Peak): **4 PM – 9 PM, Monday–Friday** (holidays excluded).
+- Off-Peak: All other hours.
+- Demand charges apply only to commercial accounts on Rate D-2.
+- Late fee: 1.5% of past-due balance after 21 days.
+- Medical Baseline: Extra 16.5 kWh/day for eligible customers (doctor certification required).
+
+**FAQ**
+Q: What are our TOU peak hours?
+A: 4 PM – 9 PM on weekdays (Mon–Fri), excluding holidays.
+
+Q: Do weekends have peak hours?
+A: No, weekends are Off-Peak.

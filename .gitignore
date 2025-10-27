@@ -1,0 +1,9 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+.embeddings-cache.pkl
+.DS_Store
+Thumbs.db

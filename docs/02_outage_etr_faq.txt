@@ -1,0 +1,9 @@
+# Outage & ETR (Estimated Time of Restoration) FAQ
+- **ETR** = Estimated Time of Restoration; may change as crews assess the site.
+- Sources used to calculate ETR: AMI pings, SCADA events, crew notes, weather.
+- Safety checks for downed lines: Treat as energized, call 911, keep at least 30 feet away.
+- Comms cadence: Initial alert, 60-min updates, restoration confirmation.
+
+**FAQ**
+Q: What does ETR mean and how is it calculated?
+A: ETR is our best estimate of when power returns; it’s based on sensor data and real-time crew updates.
